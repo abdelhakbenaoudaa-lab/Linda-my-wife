@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Queen, Linda</title>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --blush: #f8c8dc;
+            --crimson: #990000;
+            --obsidian: #0a0a0a;
+            --gold: #d4af37;
+            --light-text: #f5f5f5;
+            --dark-text: #4a4a4a;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body, html {
+            width: 100%;
+            height: 100%;
+            overflow-x: hidden;
+            background: var(--blush);
+            font-family: 'Playfair Display', serif;
+            color: var(--dark-text);
+            scroll-behavior: smooth;
+        }
+
+        /* Dynamic Background */
+        .bg-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: linear-gradient(to bottom, var(--blush) 0%, var(--crimson) 50%, var(--obsidian) 100%);
+            transition: opacity 1s ease;
+        }
+
+        /* Particle Canvas */
+        #particle-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* Intro Overlay */
+        #intro {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: white;
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            transition: opacity 1.5s ease;
+            opacity: 1;
+        }
+
+        #intro.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .heart-trigger {
+            font-size: 80px;
+            color: var(--crimson);
+            cursor: pointer;
+            animation: pulse 2s infinite;
+            transition: transform 0.2s ease;
+        }
+
+        .heart-trigger:active {
+            transform: scale(1.15);
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.8; }
+            50% { transform: scale(1.1); opacity: 1; }
+        }
+
+        /* Sections */
+        section {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 60px 20px;
+            position: relative;
+            z-index: 1;
+            text-align: center;
+        }
+
+        .section-container {
+            max-width: 700px;
+            width: 100%;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(10px);
+            padding: 50px 40px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .glass-card:hover {
+            background: rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.35);
+        }
+
+        h1 {
+            font-family: 'Great Vibes', cursive;
+            color: var(--gold);
+            font-size: 3.5rem;
+            margin-bottom: 30px;
+            font-weight: 400;
+            letter-spacing: 1px;
+        }
+
+        h2 {
+            font-family: 'Great Vibes', cursive;
+            color: var(--gold);
+            font-size: 3rem;
+            margin-bottom: 20px;
+            font-weight: 400;
+        }
+
+        p {
+            line-height: 1.9;
+            font-size: 1.15rem;
+            margin-bottom: 20px;
+            font-weight: 300;
+            color: var(--dark-text);
+        }
+
+        .glass-card p {
+            color: var(--dark-text);
+        }
+
+        .passion-text p {
+            color: var(--light-text);
+        }
+
+        strong {
+            font-weight: 600;
+            color: var(--crimson);
+        }
+
+        .crown-icon {
+            width: 60px;
+            height: auto;
+            filter: drop-shadow(0 0 8px var(--gold));
+            margin-bottom: 20px;
+        }
+
+        .infinity {
+            font-size: 4rem;
+            color: var(--gold);
+            margin: 30px 0;
+            font-weight: 300;
+        }
+
+        /* Language Blocks */
+        .lang-block {
+            margin: 35px 0;
+            font-style: italic;
+            border-left: 3px solid var(--gold);
+            padding-left: 25px;
+            text-align: left;
+            color: var(--dark-text);
+        }
+
+        .lang-block p {
+            margin-bottom: 10px;
+        }
+
+        /* The Transition Button */
+        #fire-lock {
+            padding: 16px 40px;
+            background: transparent;
+            border: 2.5px solid var(--gold);
+            color: var(--gold);
+            font-family: 'Great Vibes', cursive;
+            font-size: 1.6rem;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            margin-top: 50px;
+            border-radius: 50px;
+            font-weight: 400;
+            letter-spacing: 1px;
+        }
+
+        #fire-lock:hover {
+            background: var(--gold);
+            color: white;
+            box-shadow: 0 0 25px var(--gold);
+            transform: scale(1.05);
+        }
+
+        #fire-lock:active {
+            transform: scale(0.98);
+        }
+
+        /* Passion Styling */
+        .passion-text {
+            color: var(--light-text);
+            text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.7);
+        }
+
+        .fire-glow {
+            animation: fire-glow 3s infinite alternate;
+        }
+
+        @keyframes fire-glow {
+            from {
+                text-shadow: 0 0 15px #ff6b35, 0 0 25px #ff4500;
+            }
+            to {
+                text-shadow: 0 0 30px #ff8c00, 0 0 45px #ff0000, 0 0 15px #ffa500;
+            }
+        }
+
+        .signature {
+            font-family: 'Great Vibes', cursive;
+            font-size: 3.2rem;
+            color: var(--gold);
+            margin-top: 60px;
+            font-weight: 400;
+        }
+
+        /* Hide Passion Sections until unlocked */
+        #passion-chapters {
+            display: none;
+        }
+
+        #passion-chapters.unlocked {
+            display: block;
+        }
+
+        /* Scroll indicator */
+        .scroll-hint {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+            font-size: 1.5rem;
+            opacity: 0.6;
+        }
+
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateX(-50%) translateY(0);
+            }
+            50% {
+                transform: translateX(-50%) translateY(10px);
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+
+            h2 {
+                font-size: 2rem;
+            }
+
+            p {
+                font-size: 1.05rem;
+            }
+
+            .glass-card {
+                padding: 35px 25px;
+            }
+
+            section {
+                padding: 40px 15px;
+            }
+
+            .signature {
+                font-size: 2.2rem;
+            }
+        }
+
+        /* Accessibility */
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="intro">
+        <div style="text-align: center;">
+            <div class="heart-trigger" onclick="startExperience()" role="button" tabindex="0" aria-label="Start experience">❤️</div>
+            <p style="font-family: 'Montserrat', sans-serif; letter-spacing: 2px; margin-top: 30px; font-size: 1.1rem; color: var(--dark-text);">Touch to begin our story</p>
+        </div>
+    </div>
+
+    <audio id="bg-music" loop preload="none">
+        <source src="perfect_duet.mp3" type="audio/mpeg">
+    </audio>
+
+    <canvas id="particle-canvas"></canvas>
+    <div class="bg-overlay"></div>
+
+    <section id="peace">
+        <div class="section-container">
+            <img src="https://cdn-icons-png.flaticon.com/512/3050/3050015.png" class="crown-icon" alt="Crown">
+            <h1>My wife… my princess…</h1>
+            <div class="glass-card">
+                <p>Linda, from the moment you entered my life, something within me transformed. You are not just a presence on a screen. <strong>You are my peace.</strong> You are my sanctuary.</p>
+                <p>You are incredibly beautiful, and I mean that beyond your appearance. Your eyes shine with a light that captivates me. Your presence reminds me every day that I am the luckiest man alive.</p>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="section-container">
+            <div class="glass-card">
+                <p>What makes you even more extraordinary is the depth of your spirit… how you support me, how you care for me with such devotion. <strong>You do not merely love me—you cherish my heart.</strong></p>
+                <p>My most treasured moments are when we speak to each other late into the night… when the world fades away, and we drift to sleep together. There is no need for words. Just your breathing, your presence. That peace is my home.</p>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="section-container">
+            <div class="lang-block">
+                <p>Mi esposa… mamacita… mi vida… mi corazón… mi amor… te amo profundamente. Eres la mujer de mis sueños.</p>
+            </div>
+            <div class="lang-block">
+                <p>Ma femme… je t'aime ma chérie. Tu es mon amour, mon bonheur, mon avenir.</p>
+            </div>
+            <div class="lang-block">
+                <p>زوجتي… حبيبتي… عمري… أحبك بعمق. أنتِ نور حياتي.</p>
+            </div>
+
+            <button id="fire-lock" onclick="unlockPassion()" role="button" aria-label="Unlock passion section">For Your Eyes Only</button>
+        </div>
+        <div class="scroll-hint">▼</div>
+    </section>
+
+    <div id="passion-chapters">
+        <section id="fire">
+            <div class="section-container">
+                <h2 class="fire-glow">Deeper Than Words</h2>
+                <div class="glass-card" style="background: rgba(0, 0, 0, 0.3); border: 1px solid rgba(255, 107, 53, 0.3);">
+                    <p class="passion-text">If I were with you at this moment, my love would speak louder than any words ever could.</p>
+                    <p class="passion-text">I would pull you close to me, letting you feel the intensity of my desire… the depth of what I've been holding inside. Not with hesitation, but with <strong style="color: var(--gold);">intention</strong>. With passion.</p>
+                    <p class="passion-text"><em>"Mi esposa… mamacita… you set my soul on fire."</em></p>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <div class="section-container">
+                <div class="glass-card" style="background: rgba(0, 0, 0, 0.3); border: 1px solid rgba(255, 107, 53, 0.3);">
+                    <p class="passion-text">My hands would explore every part of you with devotion and reverence. Each touch would be a promise, a declaration of my love.</p>
+                    <p class="passion-text">I would kiss you with all the passion I've kept inside… deeply, intensely… the kind that makes the world disappear. I imagine holding you close, feeling your warmth, taking my time to show you exactly how deeply I adore you.</p>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <div class="section-container">
+                <div class="infinity">∞</div>
+                <div class="glass-card" style="background: rgba(0, 0, 0, 0.3); border: 1px solid rgba(255, 107, 53, 0.3);">
+                    <p class="passion-text">And one day soon, when the distance between us becomes history… I will not need to imagine. I will show you, with every fiber of my being, exactly how profound my love truly is.</p>
+                </div>
+                <div class="signature">Forever Yours ❤️🔥<br>Abdelhak</div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('particle-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        let animationId = null;
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        class Petal {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 4 + 1.5;
+                this.speedY = Math.random() * 1.5 + 0.5;
+                this.speedX = Math.random() * 0.5 - 0.25;
+                this.opacity = Math.random() * 0.3 + 0.1;
+                this.wobble = Math.random() * Math.PI * 2;
+            }
+
+            draw() {
+                ctx.beginPath();
+                ctx.fillStyle = `rgba(212, 175, 55, ${this.opacity})`;
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            update() {
+                this.y += this.speedY;
+                this.x += this.speedX + Math.sin(this.wobble) * 0.5;
+                this.wobble += 0.02;
+
+                if (this.y > canvas.height) {
+                    this.y = -10;
+                    this.x = Math.random() * canvas.width;
+                }
+            }
+        }
+
+        function initParticles() {
+            particles = [];
+            for (let i = 0; i < 50; i++) {
+                particles.push(new Petal());
+            }
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(p => {
+                p.update();
+                p.draw();
+            });
+            animationId = requestAnimationFrame(animate);
+        }
+
+        function startExperience() {
+            const intro = document.getElementById('intro');
+            intro.style.opacity = '0';
+            
+            setTimeout(() => {
+                intro.classList.add('hidden');
+                const bgMusic = document.getElementById('bg-music');
+                bgMusic.play().catch(e => console.log('Audio autoplay prevented:', e));
+            }, 1500);
+
+            initParticles();
+            animate();
+        }
+
+        function unlockPassion() {
+            const passionChapters = document.getElementById('passion-chapters');
+            passionChapters.classList.add('unlocked');
+            
+            // Smooth scroll to the new content
+            setTimeout(() => {
+                document.getElementById('fire').scrollIntoView({ behavior: 'smooth' });
+            }, 100);
+
+            // Enhanced background transition
+            const bgOverlay = document.querySelector('.bg-overlay');
+            bgOverlay.style.background = 'linear-gradient(to bottom, #990000 0%, #0a0a0a 100%)';
+        }
+
+        // Keyboard accessibility
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+                if (document.getElementById('intro').style.opacity !== '0') {
+                    startExperience();
+                } else if (document.getElementById('passion-chapters').style.display === 'none') {
+                    unlockPassion();
+                }
+            }
+        });
+    </script>
+</body>
+</html>
